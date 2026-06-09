@@ -1,0 +1,42 @@
+# Sadhana Saarthi — Cursor Rules
+
+## Stack
+- Next.js 14 App Router, TypeScript, TailwindCSS, shadcn/ui
+- Supabase for DB, Auth, Storage. pgvector for embeddings.
+- Vercel AI SDK v3 for streaming chat
+- Razorpay for payments
+
+## Code Conventions
+- All components use TypeScript. No `any` types.
+- Server Components by default. Add 'use client' only when needed.
+- Use `cn()` from lib/utils for conditional Tailwind classes.
+- Forms use react-hook-form + zod validation. Always.
+- All interactive elements must have aria-label or associated label.
+- Database calls go through lib/supabase/server.ts in RSC, lib/supabase/client.ts in client components.
+- API routes always return typed responses. Use zod for request validation.
+
+## Accessibility Rules (WCAG 2.1 AA — NON-NEGOTIABLE)
+- Every page needs a skip link to #main-content
+- All images need descriptive alt text
+- Color contrast minimum 4.5:1 for normal text, 3:1 for large text and UI
+- All form inputs have associated labels (not placeholders as labels)
+- Focus visible on all interactive elements
+- Keyboard navigable without mouse
+- ARIA live regions for dynamic content (chat, loading states)
+
+## Design Tokens
+- Primary: #B45309 (saffron, accessible on white)
+- Background: #FFFDF7 (warm ivory)
+- Text: #1C1008 (deep brown, 16.5:1 contrast)
+- Accent: #14532D (deep green)
+- Font: Cormorant Garamond (display), Inter (body)
+
+## Supabase
+- Always use RLS (Row Level Security). Never bypass with service role in client components.
+- Service role key only in server-side API routes and scripts.
+
+## Naming
+- Components: PascalCase
+- Functions: camelCase
+- DB tables: snake_case
+- Env vars: SCREAMING_SNAKE_CASE
